@@ -158,6 +158,17 @@ a:hover{color:var(--accent)}
 .project-date{font-family:var(--font-mono);font-size:11px;font-weight:600;color:var(--accent-text);background:var(--accent-soft);border:1px solid var(--accent-soft-2);padding:2px 10px;border-radius:999px}
 .project-desc{font-size:14px;color:var(--text-2);line-height:1.8;margin-bottom:12px}
 .project-desc code{font-family:var(--font-mono);font-size:12.5px;background:var(--surface-2);color:var(--accent-text);padding:1px 6px;border-radius:5px}
+.project-media{margin:16px 0 12px;max-width:100%;overflow:hidden;border:1px solid var(--border);border-radius:12px;background:var(--surface-2)}
+.project-media-link{display:block;aspect-ratio:16/10;overflow:hidden;line-height:0}
+.project-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;background:#f8fafc;transition:filter .2s ease}
+.project-media-link:hover img{filter:brightness(.98)}
+.project-media figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;padding:9px 12px;background:var(--surface);border-top:1px solid var(--border);font-size:12px;color:var(--text-2);line-height:1.55}
+.project-media figcaption span{min-width:0;overflow-wrap:anywhere}
+.project-media figcaption a{display:inline-flex;align-items:center;min-height:32px;font-family:var(--font-mono);font-size:11px;font-weight:600;white-space:nowrap}
+.project-links a{max-width:100%;min-height:40px;overflow-wrap:anywhere}
+.project-links a:focus-visible,.project-media a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.project-media:focus-within{border-color:var(--accent)}
+@media(max-width:480px){.project-media{margin:14px 0 10px;border-radius:9px}.project-media figcaption a{min-height:36px}.project-media figcaption{align-items:flex-start;flex-direction:column}}
 .project-meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12px;color:var(--text-3);margin-bottom:12px}
 .project-meta span{display:flex;align-items:center;gap:5px}
 .project-tags{display:flex;flex-wrap:wrap;gap:6px}
@@ -180,7 +191,7 @@ a:hover{color:var(--accent)}
 .project-header:hover .card-fold,.drama-card .dc-name:hover .card-fold,.exp-card .timeline-title:hover .card-fold{background:var(--accent-soft);color:var(--accent-text);border-color:var(--accent-soft-2)}
 .project-card.card-collapsed .card-fold,.drama-card.card-collapsed .card-fold,.exp-card.card-collapsed .card-fold{transform:rotate(-90deg)}
 .project-card.card-collapsed .project-header{margin-bottom:0}
-.project-card.card-collapsed .project-desc,.project-card.card-collapsed .project-meta,.project-card.card-collapsed .project-tags,.project-card.card-collapsed .project-links{display:none}
+.project-card.card-collapsed .project-desc,.project-card.card-collapsed .project-media,.project-card.card-collapsed .project-meta,.project-card.card-collapsed .project-tags,.project-card.card-collapsed .project-links{display:none}
 .drama-card.card-collapsed .dc-name{margin-bottom:0}
 .drama-card.card-collapsed .dc-tags,.drama-card.card-collapsed .dc-desc{display:none}
 .exp-card.card-collapsed .timeline-desc,.exp-card.card-collapsed .exp-tags{display:none}
@@ -290,7 +301,12 @@ a:hover{color:var(--accent)}
   .section.collapsed > .container > :not(.section-title){display:block!important}
   .fold-arrow,.card-fold,.group-fold{display:none!important}
   .group-hidden{display:block!important}
-  .project-card.card-collapsed .project-desc,.project-card.card-collapsed .project-meta,.project-card.card-collapsed .project-tags,.project-card.card-collapsed .project-links,.drama-card.card-collapsed .dc-tags,.exp-card.card-collapsed .timeline-desc,.exp-card.card-collapsed .exp-tags{display:block!important}
+  .project-card.card-collapsed .project-desc,.project-card.card-collapsed .project-media,.project-card.card-collapsed .project-meta,.project-card.card-collapsed .project-tags,.project-card.card-collapsed .project-links,.drama-card.card-collapsed .dc-desc,.drama-card.card-collapsed .dc-tags,.exp-card.card-collapsed .timeline-desc,.exp-card.card-collapsed .exp-tags{display:block!important}
+  .project-media{margin:8px 0!important;break-inside:avoid;background:#fff!important}
+  .project-media-link{aspect-ratio:auto!important;height:42mm!important}
+  .project-media img{width:100%!important;height:100%!important;object-fit:contain!important}
+  .project-media figcaption{padding:4px 8px!important;font-size:8pt!important}
+  .project-media a::after{content:none!important}
   a{color:#000!important;text-decoration:underline!important}
   a[href]::after{content:' (' attr(href) ')'!important;font-size:9pt!important;color:#666!important}
 }
@@ -356,7 +372,7 @@ a:hover{color:var(--accent)}
       <span class="sep">·</span>
       <span><span class="ico">📍</span>河南南阳</span>
       <span class="sep">·</span>
-      <a href="https://github.com/YGtemple" target="_blank" rel="noopener"><span class="ico">🐙</span>github.com/YGtemple</a>
+      <a href="https://github.com/YGtemple" target="_blank" rel="noopener noreferrer"><span class="ico">🐙</span>github.com/YGtemple</a>
     </div>
     <div class="hero-divider"></div>
     <p class="hero-intro">郑州升达经贸管理学院翻译专业 · 本科大三在读，外国语学院优秀学生代表。</p>
@@ -451,7 +467,7 @@ a:hover{color:var(--accent)}
         <p class="dc-desc">与艺术学院同学组队参加 2026 华语科幻星云奖·全球 AIGC 长片创作大赛（INSPIRE·IMAGINATION），承担剧本与人物台词、史料考据、旁白字幕等文本工作，作品《国家的孩子》获微光片场入围奖。</p>
         <div class="dc-tags"><span class="accent-tag">微光片场入围奖</span><span>华语科幻星云奖</span><span>史料考据</span><span>双人团队</span></div>
       </div>    </div>
-    <p class="drama-more">产线可复用：把一部片子的做法沉淀成 <b>20 个 AI 影视技能包</b>（选题、剧本、分镜、资产、提示词、生成、审核、交付全链路），任何支持 SKILL.md 的 Agent 都能直接拉取使用；另做了本地「视频画布」工具，把参考图自动传图床再喂给 Seedance，省掉手工中转。整套方法连同四个案例的生产记录（含废片归档与版本修正）整理在 <a href="https://github.com/YGtemple/ai-drama-master-suite" target="_blank" rel="noopener">ai-drama-master-suite</a> 仓库。</p>
+    <p class="drama-more">产线可复用：把一部片子的做法沉淀成 <b>20 个 AI 影视技能包</b>（选题、剧本、分镜、资产、提示词、生成、审核、交付全链路），任何支持 SKILL.md 的 Agent 都能直接拉取使用；另做了本地「视频画布」工具，把参考图自动传图床再喂给 Seedance，省掉手工中转。整套方法连同四个案例的生产记录（含废片归档与版本修正）整理在 <a href="https://github.com/YGtemple/ai-drama-master-suite" target="_blank" rel="noopener noreferrer">ai-drama-master-suite</a> 仓库。</p>
   </div>
 </section>
 
@@ -463,18 +479,18 @@ a:hover{color:var(--accent)}
 
     <div class="project-card reveal">
       <div class="project-header"><span class="project-name">《卫华短视频流水线》— 九节点 AI 视频工作台</span><span class="project-date">2026.11</span></div>
-      <p class="project-desc">面向重型装备宣传中创意拆解慢、脚本与美术分镜割裂、逐镜素材分散等问题，把一句话创意依次转为创意分析、剧本、美术提示词、美术资产、分镜、逐镜视频提示词、视频任务包与最终成片。内置五套预置工程，支持阶段产物查看、逐镜连续播放与成片下载；在活动中入围路演并获活动方内容创作赛道三等奖。</p>
+      <p class="project-desc">面向重型装备宣传中创意拆解慢、脚本与美术分镜割裂、逐镜素材分散等问题，把一句话创意依次转为创意分析、剧本、美术提示词、美术资产、分镜、逐镜视频提示词、视频任务包与最终成片。静态演示内置五套预置工程，支持阶段产物查看、逐镜连续播放与成片下载；在活动中入围路演并获活动方内容创作赛道三等奖。 部分流程展示预置内容，不调用实时生成服务。</p>
       <div class="project-meta"><span>企业真实命题</span><span>6 人团队协作</span><span>活动方内容创作赛道三等奖</span></div>
       <div class="project-tags"><span class="accent-tag">九节点工作流</span><span class="accent-tag">AI 视频</span><span>五套预置工程</span><span>内容创作</span></div>
-      <div class="project-links"><a href="https://ygtemple.github.io/weihua-short-video-demo/" target="_blank" rel="noopener">在线体验</a><a href="https://github.com/YGtemple/weihua-short-video-demo" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/YGtemple/weihua-skill-pipeline" target="_blank" rel="noopener">技能版</a><a href="https://github.com/YGtemple/skill-node-workbench" target="_blank" rel="noopener">节点工作台</a></div>
+      <div class="project-links"><a href="https://ygtemple.github.io/weihua-short-video-demo/" target="_blank" rel="noopener noreferrer">交互演示</a><a href="https://github.com/YGtemple/weihua-short-video-demo" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://github.com/YGtemple/weihua-skill-pipeline" target="_blank" rel="noopener noreferrer">技能版</a><a href="https://github.com/YGtemple/skill-node-workbench" target="_blank" rel="noopener noreferrer">节点工作台</a></div>
     </div>
 
     <div class="project-card reveal">
       <div class="project-header"><span class="project-name">《匠能集》— 卫华 AI 技能中心</span><span class="project-date">2026.11</span></div>
-      <p class="project-desc">面向生产、设备及职能岗位，集中收集、分类检索和复用 AI 技能，辅助完成会议纪要、数据分析、方案写作与工作汇报等高频任务，让分散经验成为可查找、可复用的团队能力。</p>
+      <p class="project-desc">面向生产、设备及职能岗位，集中收集、分类检索和复用 AI 技能，支持技能浏览、复制与下载，辅助完成会议纪要、数据分析、方案写作与工作汇报等高频任务，让分散经验成为可查找、可复用的团队能力。</p>
       <div class="project-meta"><span>企业真实命题</span><span>营销获客赛道</span><span>团队提交作品</span></div>
       <div class="project-tags"><span class="accent-tag">HTML/CSS/JS</span><span>技能检索</span><span>知识复用</span><span>AI 技能中心</span></div>
-      <div class="project-links"><a href="https://ygtemple.github.io/weihua-ai-skill-center/" target="_blank" rel="noopener">在线体验</a><a href="https://github.com/YGtemple/weihua-ai-skill-center" target="_blank" rel="noopener">GitHub</a></div>
+      <div class="project-links"><a href="https://ygtemple.github.io/weihua-ai-skill-center/" target="_blank" rel="noopener noreferrer">访问技能中心</a><a href="https://github.com/YGtemple/weihua-ai-skill-center" target="_blank" rel="noopener noreferrer">GitHub</a></div>
     </div>
 
     <div class="project-card reveal">
@@ -482,15 +498,15 @@ a:hover{color:var(--accent)}
       <p class="project-desc">上传一张产品照片并填写标语，即可生成大方控股标准品牌海报与二维码等内容。通过固定品牌元素，减少手工 PS 排版中的 Logo 变形、电话写错和二维码不可扫等问题，将出图时间从约 30 分钟压缩到约 30 秒。</p>
       <div class="project-meta"><span>企业真实命题</span><span>营销获客 / 内容创作</span><span>团队提交作品</span></div>
       <div class="project-tags"><span class="accent-tag">Vue 3</span><span>海报生成</span><span>品牌规范化</span><span>营销工具</span></div>
-      <div class="project-links"><a href="https://ygtemple.github.io/dafang-poster/" target="_blank" rel="noopener">在线体验</a><a href="https://github.com/YGtemple/dafang-poster" target="_blank" rel="noopener">GitHub</a></div>
+      <div class="project-links"><a href="https://ygtemple.github.io/dafang-poster/" target="_blank" rel="noopener noreferrer">在线体验</a><a href="https://github.com/YGtemple/dafang-poster" target="_blank" rel="noopener noreferrer">GitHub</a></div>
     </div>
 
     <div class="project-card reveal">
       <div class="project-header"><span class="project-name">《MG500 千钧之托》— 500t 门式起重机交互科普页</span><span class="project-date">2026.11</span></div>
-      <p class="project-desc">把整机拆解、部件科普、参数化白模建模台与运镜宣传片整合为可离线演示的交互页面，帮助客户理解重型装备的结构逻辑与作业场景，降低产品认知与销售沟通成本。</p>
+      <p class="project-desc">把整机拆解、部件科普、参数化白模建模台与运镜宣传片整合为可离线演示的交互页面，帮助客户理解重型装备的结构逻辑与作业场景，降低产品认知与销售沟通成本。 识别等部分演示功能为模拟。</p>
       <div class="project-meta"><span>企业真实命题</span><span>内容创作赛道</span><span>团队提交作品</span></div>
       <div class="project-tags"><span class="accent-tag">单文件 Web</span><span>交互科普</span><span>沉浸式滚动运镜</span><span>产品可视化</span></div>
-      <div class="project-links"><a href="https://ygtemple.github.io/yugong-500t-crane-explainer/" target="_blank" rel="noopener">在线体验</a><a href="https://github.com/YGtemple/yugong-500t-crane-explainer" target="_blank" rel="noopener">GitHub</a></div>
+      <div class="project-links"><a href="https://ygtemple.github.io/yugong-500t-crane-explainer/500t门机交互科普页.html" target="_blank" rel="noopener noreferrer">交互演示</a><a href="https://ygtemple.github.io/yugong-500t-crane-explainer/" target="_blank" rel="noopener noreferrer">项目首页</a><a href="https://github.com/YGtemple/yugong-500t-crane-explainer" target="_blank" rel="noopener noreferrer">GitHub</a></div>
     </div>
 
     <div class="subtitle">AI Web Coding</div>
@@ -500,7 +516,7 @@ a:hover{color:var(--accent)}
       <p class="project-desc">面向路演、面试、会议、公开演讲等场景的个人表达训练系统。设计六步闭环流程：用户表达画像（17 个画像字段）→ 基线测试 → 口述分析 → 多维评分（结构/连贯/场景/风格 + Rubric）→ 训练任务 → 进步报告。基于 HiAgent 工作流 + HTML 前端。初代版本 TEDify 为本人与松乔在比赛中合作完成，智言（TEDify V2）为后续迭代的大创项目。</p>
       <div class="project-meta"><span>🌐 Web 应用</span><span>🤖 HiAgent 工作流</span><span>🤝 初代 TEDify 与松乔合作参赛</span></div>
       <div class="project-tags"><span class="accent-tag">HiAgent</span><span class="accent-tag">HTML/CSS/JS</span><span>RESTful API</span><span>vibe coding</span></div>
-      <div class="project-links"><a href="https://github.com/YGtemple/zhiyan" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></div>
+      <div class="project-links"><a href="https://github.com/YGtemple/zhiyan" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></div>
     </div>
 
     <div class="project-card reveal">
@@ -508,15 +524,16 @@ a:hover{color:var(--accent)}
       <p class="project-desc">英语写作 AI 智能体 Web 应用。HiAgent 后端实现作文批改、语法纠错、句式润色、范文生成四大功能，HTML/CSS/JS 响应式前端部署至 Netlify；覆盖七类考试评分标准，并产出学术论文一篇。</p>
       <div class="project-meta"><span>🌐 Web 应用</span><span>📄 学术论文（郭万群教授指导）</span></div>
       <div class="project-tags"><span class="accent-tag">HiAgent</span><span class="accent-tag">HTML/CSS/JS</span><span>Netlify</span><span>vibe coding</span></div>
-      <div class="project-links"><a href="https://github.com/YGtemple/rongyan" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></div>
+      <div class="project-links"><a href="https://github.com/YGtemple/rongyan" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></div>
     </div>
 
     <div class="project-card reveal">
       <div class="project-header"><span class="project-name">智序 — AI 日程助手</span><span class="project-date">2026</span></div>
-      <p class="project-desc">TRAE AI 创造力大赛参赛作品。纯前端单 HTML 实现，零后端依赖、零第三方 CDN。v2.0 含 14 项升级：周日月三视图、周期性任务、AI 智能编排、离线 NLP、多格式导出、5 类职业模板。Aurora Glass 设计语言。</p>
+      <p class="project-desc">TRAE AI 创造力大赛参赛作品，当前版本为 v5。纯前端单 HTML 实现，日程与任务数据保存在本地浏览器，支持周 / 月 / 日视图、周期任务与多格式导出；AI 助手需用户自行配置兼容 OpenAI API 的服务，未配置时仍可使用本地日程与离线能力。</p>
+      <figure class="project-media"><a class="project-media-link" href="assets/projects/zhixu-app-main.webp" target="_blank" rel="noopener noreferrer" aria-label="查看原图：智序 v5 本地日程工作台空状态：左侧日程导航，中间今日待办，右侧未配置服务的 AI 助手。"><img src="assets/projects/zhixu-app-main.webp" alt="智序 v5 本地日程工作台空状态：左侧日程导航，中间今日待办，右侧未配置服务的 AI 助手。" width="1440" height="1000" loading="lazy" decoding="async"></a><figcaption><span>智序 v5 · 本地工作台空状态，AI 服务未配置。</span><a href="assets/projects/zhixu-app-main.webp" target="_blank" rel="noopener noreferrer">查看原图 ↗</a></figcaption></figure>
       <div class="project-meta"><span>🌐 单文件 Web</span><span>🏆 TRAE 大赛</span></div>
       <div class="project-tags"><span class="accent-tag">纯前端</span><span class="accent-tag">HTML/CSS/JS</span><span>localStorage</span><span>vibe coding</span></div>
-      <div class="project-links"><a href="https://github.com/YGtemple/zhixu" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></div>
+      <div class="project-links"><a href="https://ygtemple.github.io/zhixu/智序-AI增强型日程与智能待办助手.html" target="_blank" rel="noopener noreferrer">在线体验</a><a href="https://github.com/YGtemple/zhixu" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></div>
     </div>
 
     <div class="project-card reveal">
@@ -524,7 +541,7 @@ a:hover{color:var(--accent)}
       <p class="project-desc">2026 AI 先锋未来人才大赛优秀奖作品。以游客情绪和家庭体验为核心的实时伴游 Agent。三阶段框架：游前感知偏好 → 游中实时陪伴（排队/下雨/疲惫时重规划）→ 游后内容留存（纪念册+知识卡+短视频脚本）。3 人团队协作，负责产品研究与 AI 工作流搭建。</p>
       <div class="project-meta"><span>🌐 概念原型</span><span>🏆 AI 先锋大赛</span></div>
       <div class="project-tags"><span class="accent-tag">HTML/CSS</span><span>AI Agent</span><span>产品研究</span></div>
-      <div class="project-links"><a href="https://github.com/YGtemple/changlong" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></div>
+      <div class="project-links"><a href="https://github.com/YGtemple/changlong" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></div>
     </div>
 
     <div class="project-card reveal">
@@ -532,7 +549,7 @@ a:hover{color:var(--accent)}
       <p class="project-desc">面向大学生期末复习场景。独立完成从战略定位到技术架构的全链路设计，输出七份架构文档（战略定位、总体架构、API、数据库、AI 服务、安全合规、运维部署），技术栈规划 FastAPI + PostgreSQL（pgvector 向量检索）+ Redis + Celery + React，规划 MVP → 核心闭环 → 商业化 → 微服务升级四阶段演进路径。</p>
       <div class="project-meta"><span>📐 架构设计（未落地）</span><span>📄 7 份技术文档</span></div>
       <div class="project-tags"><span class="accent-tag">系统架构</span><span>FastAPI</span><span>PostgreSQL</span><span>Redis</span><span>React</span><span>API 设计</span></div>
-      <div class="project-links"><a href="https://github.com/YGtemple/zhinengtiku" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></div>
+      <div class="project-links"><a href="https://github.com/YGtemple/zhinengtiku" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></div>
     </div>
 
     <div class="subtitle">AI Agent · Skill 开发</div>
@@ -542,7 +559,7 @@ a:hover{color:var(--accent)}
       <p class="project-desc">单入口、按需加载的中文写作 Skill，把「去 AI 味」从玄学变成工程。三层去 AI 味体系（表层/话语层/认知层）、九大写作场景（小说网文/科研论文/公众号长文/报告总结/营销文案等）、文风复刻系统、选题与标题方法论、分级自检与质量门 + AI 痕迹扫描脚本，40+ 文件，MIT 开源。</p>
       <div class="project-meta"><span>🧩 AI Skill</span><span>📄 40+ 文件</span></div>
       <div class="project-tags"><span class="accent-tag">Python</span><span class="accent-tag">Skill 工程</span><span>提示词工程</span><span>去 AI 味</span></div>
-      <div class="project-links"><a href="https://github.com/YGtemple/UItimateWriter" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></div>
+      <div class="project-links"><a href="https://github.com/YGtemple/UItimateWriter" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></div>
     </div>
 
     <div class="project-card reveal">
@@ -550,7 +567,7 @@ a:hover{color:var(--accent)}
       <p class="project-desc">面向 AI Agent 的公众号长文创作技能包：跨 10+ 平台调研（视频自动提取字幕）→ 2-4.5 万字原创长文（8-15 章节，第一人称署名「竹心一言」）→ 微信兼容 HTML 排版（22 类组件、10 套主题配色）→ 智能配图 + 三重自检，全流程一站式交付；同名公众号「竹心一言」已发布 10+ 篇，覆盖 AI 术语词典、行业观察、工具指南与个人成长，代表作《AI 地下词库》（5 万字科普）《从 Transformer 到大模型、Agent 时代》（229 个术语）《从 Transformer 到第四次工业革命》等。</p>
       <div class="project-meta"><span>🧩 Agent Skill</span><span>📱 公众号已发布 10+ 篇</span></div>
       <div class="project-tags"><span class="accent-tag">Agent Skill</span><span class="accent-tag">HTML 排版</span><span>多平台调研</span><span>长文写作</span></div>
-      <div class="project-links"><a href="https://github.com/YGtemple/wechat-longform-article" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></div>
+      <div class="project-links"><a href="https://github.com/YGtemple/wechat-longform-article" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></div>
     </div>
 
     <div class="subtitle">AI 影视 · AIGC 产线</div>
@@ -560,7 +577,7 @@ a:hover{color:var(--accent)}
       <p class="project-desc">把 AI 影视制作拆成 20 个可执行技能包，覆盖选题研究、剧本创作、分镜设计、美术资产、提示词生成、视频生成、质量审核到剪辑交付的全链路。每个技能自带 SKILL.md 规范、触发条件、输出格式与自检清单，任何支持 SKILL.md 的 Agent（Claude Code / Codex / DSH 等）都能直接拉取使用；配套跨平台安装脚本与统一格式，已去重整理自本地 Doubao Agent 环境。</p>
       <div class="project-meta"><span>🧩 20 个 Skill</span><span>🔗 全链路覆盖</span><span>🌍 跨 Agent 通用</span></div>
       <div class="project-tags"><span class="accent-tag">Agent Skill</span><span class="accent-tag">SKILL.md 规范</span><span>分镜设计</span><span>提示词工程</span><span>资产一致性</span><span>交付验收</span></div>
-      <div class="project-links"><a href="https://github.com/YGtemple/video-skills-collection" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></div>
+      <div class="project-links"><a href="https://github.com/YGtemple/video-skills-collection" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></div>
     </div>
 
     <div class="project-card reveal">
@@ -568,7 +585,7 @@ a:hover{color:var(--accent)}
       <p class="project-desc">一套可直接开拍的 AI 短片资产工程：世界锚卡与人物锚卡锁定 2001 / 2026 两个时空的必现与禁用元素；角色四宫格纯图板锚定跨龄面容（陈野 / 王琴 / 年轻王琴同源脸型）；场景母版 + 3×3 九宫格 + 机位调度版；道具四格与坍塌态状态版；配套空间坐标、故事板图、素材接线单与连续性台账，图号沿用 M1 编号占位，外部出图后按接线单替换 @图片N。生图顺序、状态汇总表、反漂移清单全部写死在文档里。</p>
       <div class="project-meta"><span>🎬 真人实拍质感</span><span>🧭 16:9 · 1080p+</span><span>📋 21 项资产编号</span></div>
       <div class="project-tags"><span class="accent-tag">角色四宫格</span><span class="accent-tag">跨龄一致性</span><span>场景九宫格</span><span>机位调度</span><span>连续性台账</span><span>废片归档</span></div>
-      <div class="project-links"><a href="https://github.com/YGtemple/ai-drama-asset-prompts" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></div>
+      <div class="project-links"><a href="https://github.com/YGtemple/ai-drama-asset-prompts" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></div>
     </div>
 
     <div class="project-card reveal">
@@ -580,9 +597,10 @@ a:hover{color:var(--accent)}
 
     <div class="project-card reveal">
       <div class="project-header"><span class="project-name">《包头三种方言》· 城市 AIGC 宣传片项目</span><span class="project-date">2026.10</span></div>
-      <p class="project-desc">一个城市文化宣传片的完整立项工程：同一个题材并行推演四个版本（知识讲述版《包头人一张嘴，你就知道他家住哪个区》、故事版《一碗稍美里的三种口音》、反转结构版《包头，你到底算哪儿的人》、正式立项书），配套横向对比总表、受众选型建议、分工方案与《宣传片执行规范-品牌安全与调性》，把「哪种版本该主发」用完播率与成本算出来，而不是拍脑袋决定。</p>
+      <p class="project-desc">一个城市文化宣传片的完整立项策划工程（公开仓库为策划资料）：同一个题材并行推演四个版本（知识讲述版《包头人一张嘴，你就知道他家住哪个区》、故事版《一碗稍美里的三种口音》、反转结构版《包头，你到底算哪儿的人》、正式立项书），配套横向对比总表、受众选型建议、分工方案与《宣传片执行规范-品牌安全与调性》，把「哪种版本该主发」用完播率与成本算出来，而不是拍脑袋决定。</p>
       <div class="project-meta"><span>🎬 城市宣传片</span><span>🧩 四版本并行</span><span>📋 执行规范</span></div>
       <div class="project-tags"><span class="accent-tag">选题策划</span><span class="accent-tag">版本决策</span><span>方言考据</span><span>品牌安全</span><span>立项书</span></div>
+      <div class="project-links"><a href="https://github.com/YGtemple/baotou-dialect-film" target="_blank" rel="noopener noreferrer">策划资料 · GitHub</a></div>
     </div>
 
     <div class="project-card reveal">
@@ -590,6 +608,7 @@ a:hover{color:var(--accent)}
       <p class="project-desc">把「纯文字提示词」变成可执行代码：内容、时间轴、配音指令、字幕、分镜全部由代码算出来，不靠手调。一条命令产出 6 个成品文件（口播脚本 / 配音提示词 / SSML / 高亮字幕 SRT / 分镜剪辑表 CSV / 时间轴预览页）；节点卡死 0·23·24·96·97·134·135·150，总长正好 150 秒；自带 20+ 条硬约束校验（语速越界、书面语混入、台词被切词、时长跑偏直接报错）与 19 条回归测试，改内容不会悄悄跑偏。</p>
       <div class="project-meta"><span>⚙️ 代码化内容生产</span><span>🧪 19 条回归测试</span><span>📦 零依赖</span></div>
       <div class="project-tags"><span class="accent-tag">Node.js</span><span class="accent-tag">时间轴引擎</span><span>SSML</span><span>SRT 生成</span><span>硬约束校验</span><span>回归测试</span></div>
+      <div class="project-links"><a href="https://github.com/YGtemple/oral-script-gen" target="_blank" rel="noopener noreferrer">GitHub 源码 · 本地 CLI</a></div>
     </div>
 
     <div class="project-card reveal">
@@ -606,7 +625,7 @@ a:hover{color:var(--accent)}
       <p class="project-desc">把 WorkBuddy（国内版 / 国际版）、Trae、CodeBuddy 等多平台账号接入统一 OpenAI 兼容 API。含智能调度（额度耗尽自动换号）、自动签到、积分 / 额度同步与监控台；工程侧做了账号迁移与导入导出、额度台账与校准、用量按账号归集。同时沉淀了一份 20+ 真实故障的踩坑记录（空回复、模型列表消失、积分不更新等）与协议层架构简报。</p>
       <div class="project-meta"><span>🔌 OpenAI 兼容</span><span>🔁 多账号调度</span><span>📊 监控台</span></div>
       <div class="project-tags"><span class="accent-tag">Node.js / ESM</span><span class="accent-tag">SSE 流式</span><span>额度计量</span><span>自动签到</span><span>协议排障</span></div>
-      <div class="project-links"><a href="https://github.com/YGtemple/10router-multi-account-gateway" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a><a href="https://github.com/YGtemple/10router-gateway-lessons" target="_blank" rel="noopener">踩坑记录</a></div>
+      <div class="project-links"><a href="https://github.com/YGtemple/10router-multi-account-gateway" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a><a href="https://github.com/YGtemple/10router-gateway-lessons" target="_blank" rel="noopener noreferrer">踩坑记录</a></div>
     </div>
 
     <div class="project-card reveal">
@@ -614,16 +633,17 @@ a:hover{color:var(--accent)}
       <p class="project-desc">给 DeepSeek Harness 写的多路由插件：把 WorkBuddy 国内版、国际版、Trae、Qoder 等客户端的登录、端点与会话刷新差异，抽象成一条条声明式条目，路由器不需要认识任何具体产品名——后来接 Trae 只加了一条配置、零路由改动。附带国际版聊天支持与传输层排障笔记。</p>
       <div class="project-meta"><span>🧩 插件架构</span><span>🔀 声明式路由</span><span>🌍 国际版支持</span></div>
       <div class="project-tags"><span class="accent-tag">TypeScript</span><span class="accent-tag">插件架构</span><span>声明式配置</span><span>会话刷新</span></div>
-      <div class="project-links"><a href="https://github.com/YGtemple/dsh-multi-router-intl" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></div>
+      <div class="project-links"><a href="https://github.com/YGtemple/dsh-multi-router-intl" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></div>
     </div>
 
     <div class="subtitle">游戏开发</div>
 
     <div class="project-card reveal">
       <div class="project-header"><span class="project-name">单词精灵闯关 — 英语学习小游戏</span><span class="project-date">2026</span></div>
-      <p class="project-desc">基于 Cocos Creator 3.8 + TypeScript 开发的英语学习微信小游戏（1000+ 源文件）。设计 BaseLevel 抽象基类契约与 20 种玩法（认词/拼写/理解/应用四层）、11 大核心管理器（游戏/音频/广告/存储/关卡/资源/体力/道具/排行榜/每日任务/埋点）、14 键冻结数据模型 + 错词本 + 宠物养成系统，采用主包+分包策略（主包 &lt;4MB）、云端 TTS、Spine 动画与云开发排行榜；以 CONTRACT 版本化技术契约 + 多 AI 工具（WorkBuddy / Codex / Trae）协同开发，含无头测试与逻辑层烟测。</p>
+      <p class="project-desc">基于 Cocos Creator 3.8 + TypeScript 开发的英语学习微信小游戏源码工程。以 BaseLevel 抽象基类组织关卡，包含游戏、音频、存储等管理器，以及错词本、宠物养成、云端 TTS、Spine 动画和云开发排行榜；采用主包 / 分包策略，以版本化技术契约和多 AI 工具协同开发，含无头测试与逻辑层烟测。需在本地开发环境运行，暂无已核实的在线体验码。</p>
       <div class="project-meta"><span>🎮 微信小游戏</span><span>🧩 多 AI 协同 · 1000+ 文件</span></div>
       <div class="project-tags"><span class="accent-tag">Cocos Creator</span><span class="accent-tag">TypeScript</span><span>技术契约</span><span>Spine</span><span>分包</span><span>无头测试</span></div>
+      <div class="project-links"><a href="https://github.com/YGtemple/word-sprite-quest" target="_blank" rel="noopener noreferrer">GitHub 源码</a></div>
     </div>
 
     <div class="subtitle">AI 工具 · 网站</div>
@@ -638,9 +658,10 @@ a:hover{color:var(--accent)}
     <div class="project-card reveal">
       <div class="project-header"><span class="project-name">AI Field Notes — 双语术语库</span><span class="project-date">2026</span></div>
       <p class="project-desc">面向日常工作的中英双语 AI 术语库网站，主打「像搜索提示词一样搜索术语」。支持即时搜索、分类浏览、中英一键切换与护眼夜间模式，纯 HTML/CSS/JS 实现，零依赖。</p>
+      <figure class="project-media"><a class="project-media-link" href="assets/projects/knowledge-base-home.webp" target="_blank" rel="noopener noreferrer" aria-label="查看原图：AI Field Notes 双语术语库首页，包含搜索栏、主题分类和 AI 概念卡片。"><img src="assets/projects/knowledge-base-home.webp" alt="AI Field Notes 双语术语库首页，包含搜索栏、主题分类和 AI 概念卡片。" width="1440" height="1787" loading="lazy" decoding="async"></a><figcaption><span>AI Field Notes · 术语库首页预览，完整界面见原图。</span><a href="assets/projects/knowledge-base-home.webp" target="_blank" rel="noopener noreferrer">查看原图 ↗</a></figcaption></figure>
       <div class="project-meta"><span>🌐 Web 应用</span><span>📚 双语术语库</span></div>
       <div class="project-tags"><span class="accent-tag">HTML/CSS/JS</span><span>双语</span><span>即时搜索</span><span>知识库</span></div>
-      <div class="project-links"><a href="https://github.com/YGtemple/YGknowledgeBase" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></div>
+      <div class="project-links"><a href="https://ygtemple.github.io/YGknowledgeBase/" target="_blank" rel="noopener noreferrer">在线使用</a><a href="https://github.com/YGtemple/YGknowledgeBase" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></div>
     </div>
 
     <div class="project-card reveal">
@@ -648,22 +669,24 @@ a:hover{color:var(--accent)}
       <p class="project-desc">校园 AI 与计算机交流社群的招新宣传单页，含社群介绍、5 人团队简介、活动规划、火山引擎校园资源福利与群规，纯 HTML/CSS 响应式设计。</p>
       <div class="project-meta"><span>🌐 Web 单页</span><span>🤝 社群运营</span></div>
       <div class="project-tags"><span class="accent-tag">HTML/CSS</span><span>响应式</span><span>团队介绍</span></div>
-      <div class="project-links"><a href="https://github.com/YGtemple/ComputeCommunicationAssociation" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></div>
+      <div class="project-links"><a href="https://ygtemple.github.io/ComputeCommunicationAssociation/" target="_blank" rel="noopener noreferrer">访问网站</a><a href="https://github.com/YGtemple/ComputeCommunicationAssociation" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></div>
     </div>
 
     <div class="project-card reveal">
       <div class="project-header"><span class="project-name">NCRE 刷题题库 — 计算机等级考试刷题应用</span><span class="project-date">2026</span></div>
-      <p class="project-desc">面向全国计算机等级考试（NCRE）的单文件刷题应用，内置 1856 道整理练习题（C 语言 862 道、WPS Office 373 道，覆盖公共基础、MS Office、三级 Linux），其中 342 道为依据 2025 版大纲新增的原创练习题。纯前端零依赖，支持顺序 / 随机 / 专项 / 错题四种练习模式 + localStorage 进度持久化 + 题干去重防重复，明确题库边界并链接官方大纲与样题入口，已部署 GitHub Pages 在线运行。</p>
-      <div class="project-meta"><span>📚 刷题工具</span><span>📄 1856 道题</span></div>
+      <p class="project-desc">面向全国计算机等级考试（NCRE）的单文件刷题应用，纯前端零依赖，支持顺序、随机、专项与错题练习，并以 localStorage 保存进度；题库范围与内容以在线版本为准，页面明确题库边界并提供官方大纲与样题入口。</p>
+      <figure class="project-media"><a class="project-media-link" href="assets/projects/ncre-home-desktop.webp" target="_blank" rel="noopener noreferrer" aria-label="查看原图：NCRE 刷题应用桌面首页，展示学习进度、科目分类、题库边界说明和练习入口。"><img src="assets/projects/ncre-home-desktop.webp" alt="NCRE 刷题应用桌面首页，展示学习进度、科目分类、题库边界说明和练习入口。" width="1280" height="900" loading="lazy" decoding="async"></a><figcaption><span>NCRE · 刷题首页；图中题量为截图时状态，以在线版本为准。</span><a href="assets/projects/ncre-home-desktop.webp" target="_blank" rel="noopener noreferrer">查看原图 ↗</a></figcaption></figure>
+      <div class="project-meta"><span>📚 刷题工具</span><span>📱 本地进度保存</span></div>
       <div class="project-tags"><span class="accent-tag">HTML/CSS/JS</span><span>localStorage</span><span>GitHub Pages</span><span>题库设计</span></div>
-      <div class="project-links"><a href="https://ygtemple.github.io/comptelevel/" target="_blank" rel="noopener">🌐 在线体验</a><a href="https://github.com/YGtemple/comptelevel" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></div>
+      <div class="project-links"><a href="https://ygtemple.github.io/computelevelTWOC/" target="_blank" rel="noopener noreferrer">在线刷题</a><a href="https://github.com/YGtemple/computelevelTWOC" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></div>
+    </div>
 
     <div class="project-card reveal">
       <div class="project-header"><span class="project-name">荣誉资料库 Hall of Honours</span><span class="project-date">2026.11</span></div>
       <p class="project-desc">本地优先的个人荣誉档案 Web 应用：荣誉元数据存入 localStorage，附件原件存入 IndexedDB；支持搜索、类别与年度筛选、排序、统计摘要、附件预览 / 下载、JSON 导入导出与移动端响应式；配套核心自检、失败保护断言与存储服务回归测试。</p>
       <div class="project-meta"><span>🏛️ 本地荣誉档案</span><span>🗂️ IndexedDB 附件存储</span><span>📱 响应式</span></div>
       <div class="project-tags"><span class="accent-tag">本地优先</span><span>IndexedDB</span><span>localStorage</span><span>零依赖</span><span>回归测试</span></div>
-      <div class="project-links"><a href="https://github.com/YGtemple/hall-of-honours" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></div>
+      <div class="project-links"><a href="https://github.com/YGtemple/hall-of-honours" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></div>
     </div>
 
     <div class="project-card reveal">
@@ -671,7 +694,7 @@ a:hover{color:var(--accent)}
       <p class="project-desc">面向全校学生的校园赛事 / 考试信息聚合静态站，收录 114 条赛事与考试信息，按学院、赛事级别分区展示；纯 HTML/CSS/JS 单文件、无后端依赖，已部署 GitHub Pages。</p>
       <div class="project-meta"><span>🏫 校园工具</span><span>📊 114 条赛事信息</span><span>🌐 静态站点</span></div>
       <div class="project-tags"><span class="accent-tag">HTML/CSS/JS</span><span>GitHub Pages</span><span>信息聚合</span><span>赛事汇总</span></div>
-      <div class="project-links"><a href="https://ygtemple.github.io/shengda-saishi-hui/" target="_blank" rel="noopener">🌐 在线体验</a><a href="https://github.com/YGtemple/shengda-saishi-hui" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></div>
+      <div class="project-links"><a href="https://ygtemple.github.io/shengda-saishi-hui/" target="_blank" rel="noopener noreferrer">🌐 在线体验</a><a href="https://github.com/YGtemple/shengda-saishi-hui" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></div>
     </div>
 
     <div class="subtitle">Qt 桌面程序</div>
@@ -681,7 +704,7 @@ a:hover{color:var(--accent)}
       <p class="project-desc">英语写作智能体的 Windows 跨平台桌面客户端，基于 Qt 6.7.0 开发（1300+ 行）。通过 QNetworkAccessManager 请求 HiAgent 接口、QJson 解析评分结果，集成图片 OCR 识别与剪贴板粘贴，覆盖四六级、专四专八、考研英语、雅思托福七类考试评分标准。</p>
       <div class="project-meta"><span>🖥️ Qt Widgets</span><span>📄 1300+ 行</span></div>
       <div class="project-tags"><span class="accent-tag">Qt 6.7.0</span><span class="accent-tag">C++</span><span>QNetworkAccessManager</span><span>JSON</span><span>OCR</span><span>信号槽</span></div>
-      <div class="project-links"><a href="https://github.com/YGtemple/rongyan" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></div>
+      <div class="project-links"><a href="https://github.com/YGtemple/rongyan" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></div>
     </div>
 
     <div class="project-card reveal">
@@ -689,6 +712,7 @@ a:hover{color:var(--accent)}
       <p class="project-desc">基于 Qt 的 TCP 网络编程：实现聊天客户端（QTcpSocket + 聊天窗口）与服务端（QTcpServer + QThread 多线程处理多客户端连接）。</p>
       <div class="project-meta"><span>🖥️ Qt 网络编程</span><span>🧵 多线程</span></div>
       <div class="project-tags"><span class="accent-tag">QTcpSocket</span><span class="accent-tag">QTcpServer</span><span>QThread</span><span>多线程</span></div>
+      <div class="project-links"><a href="https://github.com/YGtemple/qt-learning" target="_blank" rel="noopener noreferrer">课程源码 · TCPclient / TPCservice</a></div>
     </div>
 
     <div class="project-card reveal">
@@ -696,6 +720,7 @@ a:hover{color:var(--accent)}
       <p class="project-desc">基于 Qt 的文本编辑器，支持新建 / 打开 / 保存文件（QFileDialog），处理键盘与鼠标事件。</p>
       <div class="project-meta"><span>🖥️ Qt Widgets</span><span>📄 文件操作</span></div>
       <div class="project-tags"><span class="accent-tag">QFileDialog</span><span>事件处理</span><span>文件读写</span></div>
+      <div class="project-links"><a href="https://github.com/YGtemple/qt-learning" target="_blank" rel="noopener noreferrer">课程源码 · file</a></div>
     </div>
 
     <div class="project-card reveal">
@@ -703,6 +728,7 @@ a:hover{color:var(--accent)}
       <p class="project-desc">基于 Qt QTimer 与 QWidget 开发的桌面计时器工具，含开始/暂停/重置功能。</p>
       <div class="project-meta"><span>🖥️ Qt Widgets</span><span>⏱️ QTimer</span></div>
       <div class="project-tags"><span class="accent-tag">Qt</span><span class="accent-tag">C++</span><span>QTimer</span><span>QWidget</span></div>
+      <div class="project-links"><a href="https://github.com/YGtemple/qt-learning" target="_blank" rel="noopener noreferrer">课程源码 · Qtimer / Timer</a></div>
     </div>
 
     <div class="project-card reveal">
@@ -710,6 +736,7 @@ a:hover{color:var(--accent)}
       <p class="project-desc">基于 Qt 信号槽机制开发的桌面计算器，支持基础四则运算。</p>
       <div class="project-meta"><span>🖥️ Qt Widgets</span><span>🔢 四则运算</span></div>
       <div class="project-tags"><span class="accent-tag">Qt</span><span class="accent-tag">C++</span><span>信号槽</span></div>
+      <div class="project-links"><a href="https://github.com/YGtemple/qt-learning" target="_blank" rel="noopener noreferrer">课程源码 · calculate</a></div>
     </div>
 
     <div class="subtitle">C++ 底层开发</div>
@@ -719,6 +746,7 @@ a:hover{color:var(--accent)}
       <p class="project-desc">基于 C 语言风格的结构体与静态数组实现，最大容量 1000 条联系人。支持增删改查、清空全部、console 交互菜单六项功能，字段涵盖姓名、性别、年龄、电话、住址。</p>
       <div class="project-meta"><span>💻 Console 应用</span><span>📏 ~380 行</span></div>
       <div class="project-tags"><span class="accent-tag">C++</span><span>struct</span><span>数组</span><span>指针</span><span>switch-case</span></div>
+      <div class="project-links"><a href="https://github.com/YGtemple/cpp-course-designs" target="_blank" rel="noopener noreferrer">C++ 课程工程源码</a></div>
     </div>
 
     <div class="project-card reveal">
@@ -740,26 +768,28 @@ a:hover{color:var(--accent)}
       <p class="project-desc">完整的 C++ 面向对象工程：<code>worker</code> 抽象基类 + Boss / Employee / Manager 多态继承，实现员工增删改查、按编号排序、文件持久化存储（fstream），Visual Studio 多文件工程。</p>
       <div class="project-meta"><span>💻 Console 应用</span><span>🧩 完整工程</span></div>
       <div class="project-tags"><span class="accent-tag">C++</span><span class="accent-tag">多态</span><span>继承</span><span>文件操作</span><span>增删改查</span></div>
+      <div class="project-links"><a href="https://github.com/YGtemple/cpp-course-designs" target="_blank" rel="noopener noreferrer">C++ 课程工程源码</a></div>
     </div>
 
     <div class="subtitle">独立站 · 跨境电商</div>
 
     <div class="project-card reveal">
       <div class="project-header"><span class="project-name">ShotStart — 面向新手创作者的英文独立站</span><span class="project-date">2026.11</span></div>
-      <p class="project-desc">2026 AI 独立站挑战赛（高校专场）参赛作品：基于 Shoplazza + Athena 一天内完成选品、英文文案、AI 出图与店铺搭建，12 件单品 + 2 个套装、九个页面齐全，满 $35 免邮与套装价互锁设计；店内内置 ShotStarter AI 内容助手，按平台一键生成 15 秒带货脚本、四镜分镜表与发布文案；配套创作技巧学院（19 条技巧）与 7 天拍摄挑战，全站 24 张场景图由 AI 统一生成，中英双语体系。</p>
+      <p class="project-desc">2026 AI 独立站挑战赛（高校专场）参赛作品：基于 Shoplazza + Athena 一天内完成选品、英文文案、AI 出图与店铺搭建，12 件单品 + 2 个套装、九个页面齐全，满 $35 免邮与套装价互锁设计；店内内置 ShotStarter AI 内容助手，按平台一键生成 15 秒带货脚本、四镜分镜表与发布文案；配套创作技巧学院（19 条技巧）与 7 天拍摄挑战，全站 24 张场景图由 AI 统一生成，中英双语体系。 原参赛店铺现仅作历史项目归档，不作为当前可用购物入口；下方可体验内容助手与浏览创作技巧。</p>
       <div class="project-meta"><span>2026 AI 独立站挑战赛</span><span>Shoplazza + Athena</span><span>一天建站</span></div>
       <div class="project-tags"><span class="accent-tag">跨境电商</span><span class="accent-tag">英文文案体系</span><span>AI 内容助手</span><span>i18n 双语</span><span>品牌视觉系统</span></div>
-      <div class="project-links"><a href="https://ygtemple.github.io/" target="_blank" rel="noopener">项目讲解</a><a href="https://ygtemple.github.io/creator-tips/" target="_blank" rel="noopener">创作技巧学院</a><a href="https://ygtemple.github.io/ai.html" target="_blank" rel="noopener">ShotStarter 助手</a><a href="https://github.com/YGtemple/shotstart" target="_blank" rel="noopener">项目归档</a></div>
+      <div class="project-links"><a href="https://ygtemple.github.io/" target="_blank" rel="noopener noreferrer">项目讲解</a><a href="https://ygtemple.github.io/creator-tips/" target="_blank" rel="noopener noreferrer">创作技巧学院</a><a href="https://ygtemple.github.io/ai.html" target="_blank" rel="noopener noreferrer">体验内容助手</a><a href="https://github.com/YGtemple/shotstart" target="_blank" rel="noopener noreferrer">店铺工程源码</a><a href="https://github.com/YGtemple/YGtemple.github.io" target="_blank" rel="noopener noreferrer">内容页源码</a></div>
     </div>
 
     <div class="subtitle">教学产品 · 离线 HTML 课程</div>
 
     <div class="project-card reveal">
       <div class="project-header"><span class="project-name">两天造物营 · 离线 HTML 互动课程</span><span class="project-date">2026.12</span></div>
-      <p class="project-desc">面向 8–15 岁学员的 115 屏离线 HTML 课程，四人一组、两天 12 小时；覆盖网页积木与本地示例、Canvas 接水果小游戏、短片策划与五格分镜、三分钟路演；双击离线运行，含教师备课备注、计时器、打印任务卡与过程评价体系。</p>
+      <p class="project-desc">面向 8–15 岁学员的 115 屏离线 HTML 课程，四人一组、两天 12 小时；覆盖网页积木与本地示例、Canvas 接水果小游戏、短片策划与五格分镜、三分钟路演；双击离线运行，含教师备课备注、计时器、打印任务卡与过程评价体系。 另有「造物探险队」互动课堂版本，下图对应互动课堂入口。</p>
+      <figure class="project-media"><a class="project-media-link" href="assets/projects/maker-camp-interactive.webp" target="_blank" rel="noopener noreferrer" aria-label="查看原图：造物探险队互动课堂首页，展示四站课程导航、兴趣探索提示和匿名小组工作区。"><img src="assets/projects/maker-camp-interactive.webp" alt="造物探险队互动课堂首页，展示四站课程导航、兴趣探索提示和匿名小组工作区。" width="1440" height="1388" loading="lazy" decoding="async"></a><figcaption><span>造物探险队 · 互动课堂首页预览，对应「互动课堂」入口。</span><a href="assets/projects/maker-camp-interactive.webp" target="_blank" rel="noopener noreferrer">查看原图 ↗</a></figcaption></figure>
       <div class="project-meta"><span>📚 教学产品</span><span>🖥️ 离线 HTML</span><span>🎮 Canvas 小游戏</span></div>
       <div class="project-tags"><span class="accent-tag">课程设计</span><span>离线运行</span><span>教师备注</span><span>路演评价</span></div>
-      <div class="project-links"><a href="https://github.com/YGtemple/two-day-maker-camp" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>课程仓库</a><a href="https://github.com/YGtemple/two-day-maker-camp-interactive" target="_blank" rel="noopener">互动课堂仓库</a></div>
+      <div class="project-links"><a href="https://ygtemple.github.io/two-day-maker-camp-interactive/" target="_blank" rel="noopener noreferrer">互动课堂</a><a href="https://ygtemple.github.io/two-day-maker-camp/" target="_blank" rel="noopener noreferrer">浏览课程</a><a href="https://github.com/YGtemple/two-day-maker-camp" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>课程仓库</a><a href="https://github.com/YGtemple/two-day-maker-camp-interactive" target="_blank" rel="noopener noreferrer">互动课堂仓库</a></div>
     </div>
     </div>
 
@@ -987,7 +1017,7 @@ a:hover{color:var(--accent)}
       </div>
       <div class="contact-item reveal">
         <div class="contact-icon">🐙</div>
-        <div><div class="contact-label">GitHub</div><div class="contact-value"><a href="https://github.com/YGtemple" target="_blank" rel="noopener">github.com/YGtemple</a></div></div>
+        <div><div class="contact-label">GitHub</div><div class="contact-value"><a href="https://github.com/YGtemple" target="_blank" rel="noopener noreferrer">github.com/YGtemple</a></div></div>
       </div>
     </div>
   </div>
