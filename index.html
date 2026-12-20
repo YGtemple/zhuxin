@@ -380,9 +380,6 @@ a:hover{color:var(--accent)}
     <p class="hero-bio">
       喜欢折腾有意思的东西——写算法、做桌面小工具、捣鼓 AI 应用，也玩游戏开发和 AI 短片。习惯边学边做，把脑子里冒出来的想法，一个个做成能跑的小作品；最近半年把重心压在 AI 影视内容上：一个人从剧本、分镜、资产、提示词一路走到成片，也把这条产线写成了可复用的技能包和工具。偶尔在 B 站、抖音发点技术视频，记录折腾的过程。
     </p>
-    <div class="drama-more reveal">
-      <b>创作账号：</b>在抖音持续发布 AIGC 短片，围绕规则怪谈与悬疑、家庭情感与亲情、现实讽刺、历史与主旋律等题材做叙事创作；以 AI 生成画面配合原创剧本、分镜与后期剪辑，关注留守儿童、女性处境、家庭记忆与社会观察等现实议题，也穿插算法入门类科普短视频。账号定位「讲走心的故事」，坚持先把作品做出来，再慢慢打磨表达。
-    </div>
   </div>
 </section>
 
@@ -412,7 +409,7 @@ a:hover{color:var(--accent)}
       </div>
       <div class="skill-card reveal" style="grid-column:1/-1">
         <div class="skill-head"><div class="skill-icon">🎬</div><h3>AI 影视内容生产</h3></div>
-        <p>能把一部 AI 短片从零做到成片：世界锚卡与人物锚卡、角色四宫格锁定跨龄面容、场景母版与 3×3 九宫格、道具四格、空间坐标与机位调度、连续性台账与废片归档。标准产线：定目标 → 写脚本 → 分镜表 → 关键帧 → 图生视频 → 音频与对口型 → 剪辑 → 质检合规。提示词按七槽位写（主体 / 动作 / 场景 / 镜头 / 光影 / 风格 / 画质），一致性靠参考图 + 首尾帧 + @ 引用 + 固定种子四招兜底。</p>
+        <p>能把一部 AI 短片从零做到成片：世界锚卡与人物锚卡、角色四宫格锁定跨龄面容、场景母版与 3×3 九宫格、道具四格、空间坐标与机位调度、连续性台账与废片归档。八步产线：定目标 → 写脚本 → 分镜表 → 关键帧 → 图生视频（5 秒一镜）→ 音频与对口型 → 剪辑 → 质检合规。提示词按七槽位写（主体 / 动作 / 场景 / 镜头 / 光影 / 风格 / 画质），一致性靠参考图 + 首尾帧 + @ 引用 + 固定种子四招兜底。</p>
         <div class="skill-tags"><span class="highlight">Seedance 2.x</span><span class="highlight">可灵</span><span class="highlight">Veo / Runway</span><span>即梦</span><span>首尾帧控制</span><span>角色一致性</span><span>分镜表</span><span>连续性台账</span><span>剪映后期</span><span>AI 标识合规</span></div>
       </div>
       <div class="skill-card reveal" style="grid-column:1/-1">
@@ -435,8 +432,42 @@ a:hover{color:var(--accent)}
     <div class="drama-banner reveal">
       <p class="drama-position">不做「一键生成」，而是把<b>不可控的生成过程</b>收进一套能反复跑通的约束系统。</p>
       <p class="drama-solo">剧本按「故事 / 隐喻 / 意图」三层搭结构，先列出铺垫与回收的道具清单；美术端用主角锚卡加四宫格锁定跨龄面容，场景做母版、道具拆状态、空间画平面图并定死机位轴线；分镜表按景别、机位、运动、时长四个参数逐镜写清，再进关键帧。</p>
-      <p class="drama-solo">生成端用可灵、即梦 Seedance、Vidu、PixVerse 做图生视频，靠参考图、首尾帧、@ 引用与固定种子把跨镜一致性压住；口型与表情交给 LatentSync、LivePortrait，最后在剪映里配音、卡点、调色、上字幕，并落实 AI 生成标识与平台合规。其中《醒春》独立完成从剧本到成片，现场交付 1080p 可播版本。</p>
-    </div><div class="drama-pipeline reveal"><b>标准产线：</b>定目标 → 剧本 → 分镜表 → 关键帧 → 图生视频 → 音频与对口型 → 剪辑 → 质检合规</div><p class="drama-more">产线可复用：把一部片子的做法沉淀成一套可复用的 AI 影视技能包（选题、剧本、资产、提示词、生成、审核、交付全链路），任何支持 SKILL.md 的 Agent 都能直接拉取使用；另做了本地「视频画布」工具，把参考图自动传图床再喂给 Seedance，省掉手工中转。整套方法连同案例生产记录（含废片归档与版本修正）整理在 <a href="https://github.com/YGtemple/ai-drama-master-suite" target="_blank" rel="noopener noreferrer">ai-drama-master-suite</a> 仓库。</p>
+      <p class="drama-solo">生成端用可灵、即梦 Seedance、Vidu、PixVerse 做图生视频，靠参考图、首尾帧、@ 引用与固定种子把跨镜一致性压住；口型与表情交给 LatentSync、LivePortrait，最后在剪映里配音、卡点、调色、上字幕，并落实 AI 生成标识与平台合规。其中《醒春》由一人从剧本走到成片，现场交付 1080p 可播版本。</p>
+    </div>
+    <div class="drama-stats reveal">
+      <div class="drama-stat"><b>4</b><span>完整短片项目</span></div>
+      <div class="drama-stat"><b>20</b><span>AI 影视技能包</span></div>
+      <div class="drama-stat"><b>8</b><span>标准产线步骤</span></div>
+      <div class="drama-stat"><b>1 人</b><span>从剧本到成片</span></div>
+    </div>
+    <div class="drama-pipeline reveal"><b>八步产线：</b>定目标 → 剧本 → 分镜表 → 关键帧 → 图生视频（5 秒一镜）→ 音频与对口型 → 剪辑 → 质检合规</div>
+    <div class="drama-grid">
+      <div class="drama-card reveal">
+        <div class="dc-name">醒春 · 主题「重启」</div>
+        <p class="dc-desc">城市站现场命题创作，从剧本、分镜、美术资产、提示词到图生视频与后期一人走完，现场交付可直接播放的 1080p 成片；获城市评选优秀作品奖与在地最受欢迎奖。</p>
+        <div class="dc-tags"><span class="accent-tag">1024 超能 Coding 周末 · 优秀作品奖 + 在地最受欢迎奖</span><span>郑州站</span><span>1080p H.264</span><span>全流程 AI 制片</span></div>
+      </div>
+      <div class="drama-card reveal reveal-d1">
+        <div class="dc-name">归期 · 四幕十四拍</div>
+        <p class="dc-desc">四幕十四拍，三重反转分别卡在三个时间节点上；用错位叙事把同一件事拆成不同视角，最后以对称构图收尾，把情绪收回起点。</p>
+        <div class="dc-tags"><span class="accent-tag">短片路演</span><span>三重反转卡点结构</span><span>错位叙事</span><span>对称构图收尾</span></div>
+      </div>
+      <div class="drama-card reveal">
+        <div class="dc-name">再吵一次，妈 · 美术资产包</div>
+        <p class="dc-desc">交付的是一整套美术资产包：角色四宫格锚定面容，跨龄版本共用同一套面部结构，场景母版与道具状态表保证同一间屋子每次重建都长一样，站位和机位先在平面图上定死，追求真人实拍的皮肤质感与微表情。</p>
+        <div class="dc-tags"><span class="accent-tag">真人实拍质感</span><span>角色四宫格锚定</span><span>跨龄面容一致性</span><span>站位机位锁定</span></div>
+      </div>
+      <div class="drama-card reveal reveal-d1">
+        <div class="dc-name">包头三种方言 · 城市宣传片</div>
+        <p class="dc-desc">城市 AIGC 宣传片项目：同一主题并行四个版本（知识讲述 / 故事 / 反转），先用立项书把受众、渠道与时长定下来，再按执行规范分配镜头与资产。</p>
+        <div class="dc-tags"><span class="accent-tag">四版本并行</span><span>知识讲述 / 故事 / 反转</span><span>立项书</span><span>执行规范</span></div>
+      </div>
+      <div class="drama-card reveal reveal-d1">
+        <div class="dc-name">国家的孩子 · 主题「三千孤儿入内蒙」</div>
+        <p class="dc-desc">与艺术学院同学组队参加 2026 华语科幻星云奖·全球 AIGC 长片创作大赛（INSPIRE·IMAGINATION），承担剧本与人物台词、史料考据、旁白字幕等文本工作，作品《国家的孩子》获微光片场入围奖。</p>
+        <div class="dc-tags"><span class="accent-tag">微光片场入围奖</span><span>华语科幻星云奖</span><span>史料考据</span><span>双人团队</span></div>
+      </div>    </div>
+    <p class="drama-more">产线可复用：把一部片子的做法沉淀成 <b>20 个 AI 影视技能包</b>（选题、剧本、分镜、资产、提示词、生成、审核、交付全链路），任何支持 SKILL.md 的 Agent 都能直接拉取使用；另做了本地「视频画布」工具，把参考图自动传图床再喂给 Seedance，省掉手工中转。整套方法连同四个案例的生产记录（含废片归档与版本修正）整理在 <a href="https://github.com/YGtemple/ai-drama-master-suite" target="_blank" rel="noopener noreferrer">ai-drama-master-suite</a> 仓库。</p>
   </div>
 </section>
 
@@ -542,9 +573,9 @@ a:hover{color:var(--accent)}
     <div class="subtitle">AI 影视 · AIGC 产线</div>
 
     <div class="project-card reveal">
-      <div class="project-header"><span class="project-name">AI 视频技能库 · 影视制作 Skill 集合</span><span class="project-date">2026.10</span></div>
-      <p class="project-desc">把 AI 影视制作拆成若干可执行技能包，覆盖选题研究、剧本创作、分镜设计、美术资产、提示词生成、视频生成、质量审核到剪辑交付的全链路。每个技能自带 SKILL.md 规范、触发条件、输出格式与自检清单，任何支持 SKILL.md 的 Agent（Claude Code / Codex / DSH 等）都能直接拉取使用；配套跨平台安装脚本与统一格式，已去重整理自本地 Doubao Agent 环境。</p>
-      <div class="project-meta"><span>🧩 Agent Skill</span><span>🔗 全链路覆盖</span><span>🌍 跨 Agent 通用</span></div>
+      <div class="project-header"><span class="project-name">AI 视频技能库 · 20 个影视制作 Skill</span><span class="project-date">2026.10</span></div>
+      <p class="project-desc">把 AI 影视制作拆成 20 个可执行技能包，覆盖选题研究、剧本创作、分镜设计、美术资产、提示词生成、视频生成、质量审核到剪辑交付的全链路。每个技能自带 SKILL.md 规范、触发条件、输出格式与自检清单，任何支持 SKILL.md 的 Agent（Claude Code / Codex / DSH 等）都能直接拉取使用；配套跨平台安装脚本与统一格式，已去重整理自本地 Doubao Agent 环境。</p>
+      <div class="project-meta"><span>🧩 20 个 Skill</span><span>🔗 全链路覆盖</span><span>🌍 跨 Agent 通用</span></div>
       <div class="project-tags"><span class="accent-tag">Agent Skill</span><span class="accent-tag">SKILL.md 规范</span><span>分镜设计</span><span>提示词工程</span><span>资产一致性</span><span>交付验收</span></div>
       <div class="project-links"><a href="https://github.com/YGtemple/video-skills-collection" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></div>
     </div>
@@ -797,8 +828,8 @@ a:hover{color:var(--accent)}
         <span class="timeline-date">2026.10.24 — 10.25 · 郑州</span>
         <div class="exp-card">
           <div class="timeline-title">WaytoAGI · 1024 超能 Coding 周末<span class="exp-role">优秀作品奖 · 在地最受欢迎奖</span></div>
-          <p class="timeline-desc">全国 AI 切磋大会「1024 超能 Coding 周末」郑州站，参赛作品为全流程 AI 短片《醒春》（主题「重启」）。从剧本、分镜、美术资产、提示词到图生视频与后期，独立完成整条产线并现场交付可播成片，获城市评选优秀作品奖与在地最受欢迎奖，证书由 WaytoAGI 全国 AI 切磋大会组委会颁发（证书编号 ZZ2026-1E06B7-E）。</p>
-          <div class="exp-tags"><span class="accent-tag">优秀作品奖</span><span class="accent-tag">在地最受欢迎奖</span><span>《醒春》</span><span>全流程 AI 制片</span><span>独立成片</span><span>WaytoAGI 组委会</span></div>
+          <p class="timeline-desc">全国 AI 切磋大会「1024 超能 Coding 周末」郑州站，参赛作品为全流程 AI 短片《醒春》（主题「重启」）。从剧本、分镜、美术资产、提示词到图生视频与后期，一人完成整条产线并现场交付可播成片，获城市评选优秀作品奖与在地最受欢迎奖，证书由 WaytoAGI 全国 AI 切磋大会组委会颁发（证书编号 ZZ2026-1E06B7-E）。</p>
+          <div class="exp-tags"><span class="accent-tag">优秀作品奖</span><span class="accent-tag">在地最受欢迎奖</span><span>《醒春》</span><span>全流程 AI 制片</span><span>一人成片</span><span>WaytoAGI 组委会</span></div>
         </div>
       </li>
       <li class="timeline-item reveal reveal-d1">
@@ -888,7 +919,7 @@ a:hover{color:var(--accent)}
       <li class="timeline-item reveal">
         <span class="timeline-date">2026.10 · AI 影像</span>
         <div class="timeline-title">WaytoAGI 1024 超能 Coding 周末（郑州站）· <span class="award">优秀作品奖 · 在地最受欢迎奖</span></div>
-        <p class="timeline-desc">以全流程 AI 短片《醒春》参赛，独立完成剧本到成片的整条产线，获城市评选优秀作品奖与在地最受欢迎奖。</p>
+        <p class="timeline-desc">以全流程 AI 短片《醒春》参赛，一人完成剧本到成片的整条产线，获城市评选优秀作品奖与在地最受欢迎奖。</p>
       </li>
       <li class="timeline-item reveal">
         <span class="timeline-date">2026.04 · 国家安全教育</span>
@@ -963,7 +994,7 @@ a:hover{color:var(--accent)}
       <li class="reveal">联合发起<strong>「校园 AI 与计算机交流社群」</strong>，对接字节跳动火山引擎校园生态，持续运营线上社群、策划线下沙龙并沉淀教学素材（课程体系与团队管理详见「实践经历」板块）。</li>
       <li class="reveal">长期在校内编程小组组织<strong>刷题互助</strong>，帮助零基础同学入门编程、备赛。</li>
       <li class="reveal">在 B 站（竹temple）与抖音（deque）持续输出技术内容，发布码蹄杯算法题解（鱼肠剑试锋芒、鱼肚里面掏出剑、括号序列、夜袭粮仓）与 AI 项目演示（融研智笔、智序）视频。</li>
-      <li class="reveal">把 AI 影视制作沉淀成<strong>可复用的技能库</strong>：一套覆盖选题到交付的技能包对外开源，另有 AI 影视创作课（《从 AI 通史到 AI 视频创作》，32 页讲义 / 90 分钟）用于校内与社群授课。</li>
+      <li class="reveal">把 AI 影视制作沉淀成<strong>可复用的技能库</strong>：20 个覆盖选题到交付的技能包对外开源，另有 AI 影视创作课（《从 AI 通史到 AI 视频创作》，32 页讲义 / 90 分钟）用于校内与社群授课。</li>
     </ul>
   </div>
 </section>
