@@ -1,40 +1,17 @@
-<div align="right">
+# 竹心 · 简历与作品页
 
-**[English](README.md)** · [简体中文](README.zh-CN.md)
+我把自己的介绍、项目与联系入口放在一个 HTML 页面里，方便分享，也方便随时更新。
 
-</div>
+## 从这里开始
 
-# zhuxin
+| 文件或目录 | 内容 |
+| --- | --- |
+| [index.html](index.html) | 完整网页与内容数据 |
 
-A résumé and portfolio site in a single HTML file.
+## 使用方法
 
-<sub>HTML · no build step</sub>
+直接用浏览器打开 index.html。需要本地预览服务时运行 python -m http.server。修改项目条目和个人介绍后，同时检查桌面与手机宽度。
 
----
+## 当前状态
 
-## What it is
-
-One self-contained page: profile, projects and contact. No framework, no bundler, no dependencies — open the file and it works.
-
-## What is in the file
-
-- Responsive layout, with a narrow-screen reflow for phones
-- Project entries with links and short descriptions
-- Dark and light mode via CSS variables, remembered in `localStorage`
-- Contact details and links
-
-## Running
-
-Open `index.html`. To serve it:
-
-```bash
-python -m http.server
-```
-
-## Note
-
-The page was built to be readable on a phone as well as a desktop, which is why the layout reflows to a single column and the long text fields wrap rather than clip.
-
-## License
-
-MIT
+原生 HTML、CSS 与 JavaScript 实现，无构建步骤。页面的经历与项目条目由我持续核对更新。
